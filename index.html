@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vimlesh Kumar Awasthi | PGT Business Studies & Academic Leader</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-card: rgba(22, 27, 34, 0.75);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(212, 175, 55, 0.3);
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            --accent-gold: #e5b842;
+            --accent-green: #2ea043;
+            --accent-military: #4d6840;
+            --accent-red: #e0443e;
+            --badge-bg: rgba(229, 184, 66, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(77, 104, 64, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(229, 184, 66, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Ambient Glow Effects */
+        .glow {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(229, 184, 66, 0.12) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1100px, 92%);
+            padding: 12px 28px;
+            background: rgba(22, 27, 34, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-logo span { color: var(--accent-gold); }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .btn-hire {
+            background: linear-gradient(135deg, var(--accent-gold), #b8860b);
+            color: #000 !important;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700 !important;
+            font-size: 0.85rem;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(229, 184, 66, 0.3);
+            transition: var(--transition);
+        }
+        .btn-hire:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(229, 184, 66, 0.45);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            padding-top: 140px;
+            padding-bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .military-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(77, 104, 64, 0.25);
+            border: 1px solid rgba(77, 104, 64, 0.5);
+            color: #8ed67c;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            max-width: 900px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 40%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin-bottom: 32px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--accent-gold);
+            color: #000;
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(229, 184, 66, 0.35);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+
+        /* Stats Strip */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 60px;
+            width: 100%;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            border-radius: 16px;
+            text-align: left;
+            transition: var(--transition);
+        }
+        .stat-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+        }
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Section Layouts */
+        section {
+            padding: 90px 0;
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+        }
+        .section-tag {
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        /* Military / Value Cards */
+        .fauji-card {
+            background: linear-gradient(135deg, rgba(77, 104, 64, 0.2) 0%, rgba(22, 27, 34, 0.8) 100%);
+            border: 1px solid rgba(77, 104, 64, 0.4);
+            border-radius: 20px;
+            padding: 36px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+        .fauji-card::before {
+            content: '🎖️';
+            position: absolute;
+            right: 20px;
+            bottom: -15px;
+            font-size: 8rem;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            position: relative;
+        }
+
+        .timeline-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            transition: var(--transition);
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 24px;
+        }
+        .timeline-item:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .timeline-meta .period {
+            font-weight: 700;
+            color: var(--accent-gold);
+            font-size: 0.95rem;
+        }
+        .timeline-meta .status-badge {
+            display: inline-block;
+            background: rgba(46, 160, 67, 0.2);
+            color: #3fb950;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 4px;
+        }
+        .timeline-content .company {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+        .timeline-content ul {
+            padding-left: 18px;
+            color: #c9d1d9;
+            font-size: 0.92rem;
+        }
+        .timeline-content li {
+            margin-bottom: 6px;
+        }
+
+        /* Grid 2 Columns */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            transition: var(--transition);
+        }
+        .card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(229, 184, 66, 0.1);
+            color: var(--accent-gold);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* Tags */
+        .skills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #c9d1d9;
+            font-weight: 500;
+        }
+        .tag-gold {
+            background: rgba(229, 184, 66, 0.15);
+            border-color: rgba(229, 184, 66, 0.4);
+            color: var(--accent-gold);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .timeline-item { grid-template-columns: 1fr; gap: 12px; }
+            .hero { padding-top: 120px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Glowing Background Lights -->
+    <div class="glow" style="top: 10%; left: 10%;"></div>
+    <div class="glow" style="top: 60%; right: 10%;"></div>
+
+    <!-- Sticky Floating Navigation Bar -->
+    <nav>
+        <a href="#" class="nav-logo">
+            <i class="fa-solid fa-shield-halved"></i> VIMLESH<span>.</span>AWASTHI
+        </a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Teaching & EdTech</a></li>
+            <li><a href="#defence">Defence Legacy</a></li>
+            <li><a href="#qualifications">Qualifications</a></li>
+        </ul>
+        <a href="mailto:vimleshawasthi1990@gmail.com" class="btn-hire">Contact / Hire</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container">
+        <div class="hero">
+            <div class="military-pill">
+                <i class="fa-solid fa-award"></i> Son of Sub Major (Retd.) | NCC 'C' Certified (Bravo) | 15x SSB
+            </div>
+            <h1>
+                Transforming Commerce Education as a Master <span class="gradient-text">Business Studies & Economics</span> Educator
+            </h1>
+            <p>
+                UGC-NET Qualified PGT with a proven track record of 100% CBSE board results, digital EdTech expertise, and a highly disciplined approach to student success.
+            </p>
+            <div class="cta-group">
+                <a href="mailto:vimleshawasthi1990@gmail.com" class="btn-primary">
+                    <i class="fa-solid fa-envelope"></i> Quick Connect
+                </a>
+                <a href="tel:+918887960692" class="btn-secondary">
+                    <i class="fa-solid fa-phone"></i> +91-8887960692
+                </a>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">CBSE Board Exam Results</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">11+ Yrs</div>
+                    <div class="stat-label">Total Teaching & EdTech Exp</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2x</div>
+                    <div class="stat-label">UGC NET Commerce Qualified</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">Immediate</div>
+                    <div class="stat-label">Available for Joining</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Defence & Leadership Highlight (Trendy Accent Box) -->
+        <section id="defence">
+            <div class="fauji-card">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                    <i class="fa-solid fa-medal" style="font-size: 2rem; color: var(--accent-gold);"></i>
+                    <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; color: #fff;">
+                        Defence Background & Officer Like Qualities (OLQs)
+                    </h2>
+                </div>
+                <p style="color: #e0e0e0; font-size: 1.05rem; line-height: 1.7; margin-bottom: 18px;">
+                    Raised in a disciplined military household as the son of <strong>Sub Major (Retd.) Rajesh Kumar Awasthi</strong>, integrity, punctuality, and a nation-first attitude are in my DNA. 
+                </p>
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div style="background: rgba(0,0,0,0.25); padding: 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                        <h4 style="color: var(--accent-gold); margin-bottom: 6px;"><i class="fa-solid fa-certificate"></i> NCC 'C' Certificate</h4>
+                        <p style="font-size: 0.92rem; color: #bbb;">Army Wing (Senior Division) with <strong>'B' (Bravo) Grade</strong>. Experienced in drill, discipline, leadership, and team camaraderie.</p>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.25); padding: 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                        <h4 style="color: var(--accent-gold); margin-bottom: 6px;"><i class="fa-solid fa-crosshairs"></i> 15x SSB Interviews & Written Exams</h4>
+                        <p style="font-size: 0.92rem; color: #bbb;">Cleared CDS & AFCAT written exams multiple times. 15 SSB attempts honed an unbreakable grit and mentorship ability for young defense aspirants.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teaching & EdTech Experience -->
+        <section id="experience">
+            <div class="section-header">
+                <span class="section-tag">Career Trajectory</span>
+                <h2 class="section-title">Teaching & Leadership Experience</h2>
+            </div>
+
+            <div class="timeline">
+                <!-- Tulsi Kids School -->
+                <div class="timeline-item">
+                    <div class="timeline-meta">
+                        <div class="period">Apr 2026 - Present</div>
+                        <span class="status-badge">Current Role</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>PGT - Business Studies</h3>
+                        <div class="company"><i class="fa-solid fa-school"></i> Tulsi Kids School, Balotra, Rajasthan</div>
+                        <ul>
+                            <li>Spearheading the Commerce Department for Senior Secondary classes (XI & XII) across Economics, Business Studies, and Accountancy.</li>
+                            <li>Formulating data-backed lesson plans aligned with CBSE standards ensuring 100% board exam clarity.</li>
+                            <li>Integrating digital resources & AI tools for personalized student progress tracking and interactive classroom engagement.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- PhysicsWallah -->
+                <div class="timeline-item">
+                    <div class="timeline-meta">
+                        <div class="period">Nov 2023 - Mar 2026</div>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>YouTube Manager (Commerce & Exam Verticals)</h3>
+                        <div class="company"><i class="fa-solid fa-play"></i> PW (PhysicsWallah)</div>
+                        <ul>
+                            <li>Managed UGC NET & CA academic streams, leading structured digital pedagogy and curriculum planning.</li>
+                            <li>Directed optimization strategies and engagement funnels for CA Wallah educational content.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- BYJU'S / Gradeup -->
+                <div class="timeline-item">
+                    <div class="timeline-meta">
+                        <div class="period">Mar 2020 - Nov 2023</div>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Academic & Digital Strategy Lead</h3>
+                        <div class="company"><i class="fa-solid fa-graduation-cap"></i> BYJU'S / Gradeup</div>
+                        <ul>
+                            <li>Led UGC NET academic category development and authored comprehensive series matching recent NTA trends.</li>
+                            <li>Coordinated faculty panels, curated mock evaluations, and executed engagement initiatives.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Vishwanath Academy -->
+                <div class="timeline-item">
+                    <div class="timeline-meta">
+                        <div class="period">Dec 2016 - Mar 2020</div>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>PGT - Business Studies & Economics</h3>
+                        <div class="company"><i class="fa-solid fa-school"></i> Vishwanath Academy, Lucknow</div>
+                        <ul>
+                            <li>Delivered 100% CBSE Board Results in Senior Secondary Commerce subjects.</li>
+                            <li>Official CBSE Board Copy Evaluator & CTET Examination Coordinator for the school exam center.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Qualifications & Competitive Exams -->
+        <section id="qualifications">
+            <div class="section-header">
+                <span class="section-tag">Credentials</span>
+                <h2 class="section-title">Education & Competitive Edge</h2>
+            </div>
+
+            <div class="grid-2">
+                <!-- Academic Qualifications -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fa-solid fa-user-graduate"></i></div>
+                        <h3>Academic Degrees</h3>
+                    </div>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px;">
+                        <li>
+                            <strong>B.Ed (First Division - Rank 1 in College)</strong>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">University of Lucknow (2015)</div>
+                        </li>
+                        <li>
+                            <strong>M.Com (First Division)</strong>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">University of Lucknow (2012)</div>
+                        </li>
+                        <li>
+                            <strong>BBA (Int. Business - Rank 3 Overall)</strong>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Jai Narain PG College, Univ. of Lucknow (2010)</div>
+                        </li>
+                        <li>
+                            <strong>Class XII (Commerce - Distinction in Eco)</strong>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Kendriya Vidyalaya AMC, Lucknow (2007)</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Competitive Exams & Certifications -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fa-solid fa-trophy"></i></div>
+                        <h3>Competitive Exams Cracked</h3>
+                    </div>
+                    <div class="skills-wrap" style="margin-bottom: 20px;">
+                        <span class="tag tag-gold"><i class="fa-solid fa-check-circle"></i> UGC NET Commerce (2x)</span>
+                        <span class="tag tag-gold"><i class="fa-solid fa-check-circle"></i> CTET Paper 1 & 2</span>
+                        <span class="tag tag-gold"><i class="fa-solid fa-check-circle"></i> Bihar STET Qualified</span>
+                        <span class="tag"><i class="fa-solid fa-check-circle"></i> SSC CPO SI Written</span>
+                        <span class="tag"><i class="fa-solid fa-check-circle"></i> Bank of Baroda PO Written</span>
+                    </div>
+
+                    <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: var(--text-main);">Digital & Teaching Arsenal</h4>
+                    <div class="skills-wrap">
+                        <span class="tag">CBSE Curriculum Mastery</span>
+                        <span class="tag">AI Teaching Tools</span>
+                        <span class="tag">MS Office & Excel</span>
+                        <span class="tag">Canva & Visual Notes</span>
+                        <span class="tag">Tableau</span>
+                        <span class="tag">Classroom Management</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Contact Banner -->
+        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; padding: 48px 24px; text-align: center; margin: 40px 0 80px 0;">
+            <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 2rem; margin-bottom: 12px;">Ready for Immediate Contribution</h2>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 28px auto;">
+                Seeking opportunities in premier defence schools and academic institutions to mentor future nation-builders and academic achievers.
+            </p>
+            <div class="cta-group">
+                <a href="mailto:vimleshawasthi1990@gmail.com" class="btn-primary">
+                    <i class="fa-solid fa-envelope"></i> Send Email
+                </a>
+                <a href="tel:+918887960692" class="btn-secondary">
+                    <i class="fa-solid fa-phone"></i> Call Directly
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Vimlesh Kumar Awasthi. Designed with precision & military discipline.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
